@@ -1,6 +1,6 @@
 # DoodleDeck
 
-A Mac-inspired, browser-local drawing studio powered by Excalidraw. A full-window canvas, calm olive accents, floating tools, and no account required.
+A browser-local drawing studio powered by Excalidraw, with its own creative-desk interface: a large labeled tool dock, violet accents, a color studio, and no account required.
 
 **Website:** https://doodledeck.pages.dev  
 **Source:** https://github.com/oraclesoul/doodledeck
@@ -13,6 +13,8 @@ A Mac-inspired, browser-local drawing studio powered by Excalidraw. A full-windo
 - Zoom in/out (10%–3000%), reset to 100%, fit to content, pan, grid, light/dark themes, and focus mode.
 - Hide toolbars with the eye button or `Ctrl/Cmd + \`; restore them with the persistent eye button or `Esc`. Zoom remains accessible in focus mode.
 - Responsive desktop and touch layouts. Fonts are served from the same website, not a third-party CDN.
+- Large labeled tool buttons, a visual shape chooser, and 44px color swatches. Ink, fill, and canvas colors have separate controls, with custom HEX input, a full native color picker, and five locally saved recent colors.
+- Style selected elements or the next drawing using line weight, opacity, clean/sketch finishes, and fill styles. Advanced settings retain access to fonts, alignment, arrowheads, layers, and other engine features.
 
 ## Privacy and limitations
 
@@ -22,7 +24,7 @@ Cloudflare hosts the static app and receives ordinary website requests, not your
 
 **Export editable backups regularly.** Clearing site data, using private browsing, browser eviction, or losing the device can erase local drawings. Autosave waits 350 ms after a change, then commits to IndexedDB; the header indicates when a commit finishes. Storage failures are surfaced rather than reported as successful saves. A tab-close warning protects pending changes where supported.
 
-The drawing engine's established editing UI is retained and restyled rather than rewritten; DoodleDeck's surrounding app chrome is custom. This is an independent project, not an official Excalidraw product.
+DoodleDeck's primary tools and color controls are custom, using the engine's public editing API. Excalidraw's file menu, library, advanced inspector, and editing dialogs remain available. This is an independent project, not an official Excalidraw product.
 
 ## Development
 

@@ -4,6 +4,7 @@ import type { ExcalidrawImperativeAPI, ExcalidrawProps, LibraryItems } from "@ex
 import { ArrowDownToLine, Check, ChevronDown, Eye, EyeOff, FolderOpen, Grid2X2, Maximize, Minus, Moon, Pencil, Plus, Search, ShieldCheck, Sun, Trash2, X } from "lucide-react";
 import { captureScene, newDrawing, sceneFingerprint, storage } from "./storage";
 import type { Drawing, Scene, Settings } from "./storage";
+import StudioTools from "./StudioTools";
 
 function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : "An unexpected error occurred.";
@@ -36,6 +37,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [grid, setGrid] = useState(false);
+  const [details, setDetails] = useState(false);
   const [api, setApi] = useState<ExcalidrawImperativeAPI | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const revision = useRef(0);
@@ -113,6 +115,7 @@ export default function App() {
         setGallery(false);
         setExportMenu(false);
         setHelp(false);
+        setDetails(false);
         setHidden(false);
       }
       if ((event.metaKey || event.ctrlKey) && event.key === "\\") {
@@ -120,8 +123,8 @@ export default function App() {
         setHidden((value) => !value);
       }
     };
-    window.addEventListener("keydown", keyboard);
-    return () => window.removeEventListener("keydown", keyboard);
+    document.addEventListener("keydown", keyboard, true);
+    return () => document.removeEventListener("keydown", keyboard, true);
   }, []);
 
   const onChange: NonNullable<ExcalidrawProps["onChange"]> = useCallback((elements, appState, files) => {
@@ -253,12 +256,17 @@ export default function App() {
     catch (cause) { report(cause); }
   }
 
+  async function onRecentColors(recentColors: string[]) {
+    try { await savePreferences({ recentColors }); }
+    catch (cause) { report(cause); }
+  }
+
   if (loading || !active) {
     return <main className="startup"><div className="brand-icon"><Pencil /></div><h1>DoodleDeck</h1><p>{loading ? "Opening your private studio…" : "Local storage is unavailable."}</p>{error && <><p role="alert">{error}</p><button onClick={() => location.reload()}>Try again</button><p>Allow browser storage and try a regular browser window.</p></>}</main>;
   }
 
   return (
-    <main className={`studio ${theme} ${hidden ? "is-focused" : ""}`}>
+    <main className={`studio ${theme} ${hidden ? "is-focused" : ""} ${details ? "show-details" : ""}`}>
       <div className="drawing-surface">
         <Excalidraw
           key={active.id}
@@ -266,6 +274,7 @@ export default function App() {
           initialData={{ ...(active.scene ?? {}), libraryItems: prefs.current.libraryItems ?? [] }}
           onChange={onChange}
           onLibraryChange={onLibraryChange}
+          handleKeyboardGlobally
           theme={theme}
           name={active.title || "Untitled sketch"}
           aiEnabled={false}
@@ -291,7 +300,7 @@ export default function App() {
                 <span className="eyebrow">A LITTLE SPACE FOR BIG IDEAS</span>
                 <h1>Make room for<br /><em>your imagination.</em></h1>
                 <p>Sketch a thought. Map a plan. Make a happy mess.<br />Your canvas is yours, and it stays right here.</p>
-                <div className="welcome-hint"><Pencil size={15} /> Pick a tool above and start drawing</div>
+                <div className="welcome-hint"><Pencil size={18} /> Your next idea starts with a tool below</div>
               </div>
             </WelcomeScreen.Center>
           </WelcomeScreen>
@@ -319,6 +328,8 @@ export default function App() {
           </div>
         </div>
       </header>}
+
+      {!hidden && api && <StudioTools key={active.id} api={api} details={details} onDetails={(value) => { setDetails(value); api.updateScene({ appState: { openMenu: value ? "shape" : null } }); }} initialRecentColors={prefs.current.recentColors ?? []} onRecentColors={onRecentColors} />}
 
       <div className="canvas-controls" aria-label="Canvas controls">
         <button className="icon-button restore-button" onClick={() => setHidden((value) => !value)} aria-label={hidden ? "Show toolbars" : "Hide toolbars"} title={hidden ? "Show toolbars (Esc)" : "Focus mode"}>{hidden ? <Eye size={17} /> : <EyeOff size={17} />}</button>

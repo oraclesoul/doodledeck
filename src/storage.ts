@@ -18,6 +18,7 @@ export type Settings = {
   activeId?: string;
   theme?: "light" | "dark";
   libraryItems?: LibraryItems;
+  recentColors?: string[];
 };
 
 let database: Promise<IDBDatabase> | undefined;

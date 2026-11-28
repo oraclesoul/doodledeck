@@ -1,12 +1,12 @@
 * { box-sizing: border-box; }
-:root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-synthesis: none; color: #343c33; background: #f6f5f2; }
+:root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-synthesis: none; color: #24283b; background: #f6f7fc; }
 body { margin: 0; overflow: hidden; }
 button, input { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: wait; opacity: .5; }
-button:focus-visible, input:focus-visible { outline: 2px solid #6b8666; outline-offset: 3px; }
-.studio { --chrome: #faf9f6; --panel: #fffefa; --text: #343c33; --muted: #85877f; --line: #e8e7e0; --accent: #536a51; --hover: #eeefe8; position: fixed; inset: 0; color: var(--text); background: var(--chrome); }
-.studio.dark { --chrome: #242625; --panel: #30332f; --text: #e5e7df; --muted: #a7ada2; --line: #42473f; --accent: #8ca787; --hover: #3d443a; }
+button:focus-visible, input:focus-visible { outline: 2px solid #8b5cf6; outline-offset: 3px; }
+.studio { --chrome: #f6f7fc; --panel: #ffffff; --text: #24283b; --muted: #737b93; --line: #e5e7f2; --accent: #7c3aed; --hover: #f0ecff; position: fixed; inset: 0; color: var(--text); background: var(--chrome); }
+.studio.dark { --chrome: #181b2b; --panel: #23273b; --text: #edf0ff; --muted: #a8b0cc; --line: #373d57; --accent: #b6a0ff; --hover: #363049; }
 .drawing-surface { position: absolute; inset: 74px 0 0; }
 .studio-header { position: absolute; inset: 0 0 auto; height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; border-bottom: 1px solid var(--line); background: var(--chrome); z-index: 5; }
 .header-left, .header-right, .traffic-lights { display: flex; align-items: center; }
@@ -16,44 +16,50 @@ button:focus-visible, input:focus-visible { outline: 2px solid #6b8666; outline-
 .traffic-lights i { width: 10px; height: 10px; border-radius: 50%; background: #ed776c; border: 1px solid #0000000b; }
 .traffic-lights i:nth-child(2) { background: #edc165; }
 .traffic-lights i:nth-child(3) { background: #8fb879; }
-.brand-icon { width: 36px; height: 36px; display: grid; place-items: center; background: #536a51; color: white; border-radius: 11px; flex-shrink: 0; box-shadow: 0 2px 3px #20322012; }
+.brand-icon { width: 38px; height: 38px; display: grid; place-items: center; background: linear-gradient(135deg, #8b5cf6, #536dfe); color: white; border-radius: 12px; flex-shrink: 0; box-shadow: 0 4px 12px #7c3aed24; }
 .brand-name { font-size: 17px; font-weight: 650; letter-spacing: -.6px; }
 .brand-name > span { display: block; font-size: 8px; letter-spacing: 1.7px; color: var(--muted); margin-top: 4px; font-weight: 550; }
 .header-divider { width: 1px; height: 27px; background: var(--line); margin: 0 7px; }
-.button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 8px; border: none; white-space: nowrap; font-size: 12px; font-weight: 600; }
-.button.primary { background: #536a51; color: #fff; box-shadow: 0 2px 3px #15201412; }
-.button.primary:hover { background: #435a42; }
+.button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 12px; border: none; white-space: nowrap; font-size: 14px; font-weight: 600; }
+.button.primary { background: linear-gradient(135deg, #8b5cf6, #6366f1); color: #fff; box-shadow: 0 4px 12px #7c3aed20; }
+.button.primary:hover { background: #7c3aed; }
 .button.subtle { color: var(--text); background: transparent; }
 .button.subtle:hover, .icon-button:hover { background: var(--hover); }
-.icon-button { width: 32px; height: 32px; display: inline-grid; place-items: center; border: none; color: var(--text); background: transparent; border-radius: 7px; padding: 0; flex-shrink: 0; }
+.icon-button { width: 44px; height: 44px; display: inline-grid; place-items: center; border: none; color: var(--text); background: transparent; border-radius: 11px; padding: 0; flex-shrink: 0; }
 .icon-button.selected { background: var(--hover); color: var(--accent); }
 .document-heading { position: absolute; left: 50%; transform: translateX(-50%); text-align: center; width: 240px; }
-.document-heading input { width: 100%; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 5px; text-align: center; font-size: 13px; font-weight: 600; padding: 3px; text-overflow: ellipsis; }
+.document-heading input { width: 100%; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 5px; text-align: center; font-size: 15px; font-weight: 600; padding: 3px; text-overflow: ellipsis; }
 .document-heading input:hover { border-color: var(--line); }
-.save-status { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 10px; color: var(--muted); margin-top: 3px; }
+.save-status { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 11px; color: var(--muted); margin-top: 3px; }
 .save-dot { width: 5px; height: 5px; border-radius: 50%; background: #8da888; }
 .save-dot.pending { background: #c4a069; }
 .canvas-controls { position: absolute; bottom: 25px; left: 25px; z-index: 5; display: flex; align-items: center; gap: 1px; padding: 5px; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; box-shadow: 0 4px 20px #2429210a, 0 1px 3px #24292108; }
 .control-divider { height: 17px; width: 1px; margin: 0 5px; background: var(--line); }
-.zoom-value { width: 54px; height: 32px; border: none; background: transparent; color: var(--text); font-size: 11px; font-variant-numeric: tabular-nums; border-radius: 7px; }
+.zoom-value { width: 54px; height: 44px; border: none; background: transparent; color: var(--text); font-size: 13px; font-variant-numeric: tabular-nums; border-radius: 7px; }
 .zoom-value:hover { background: var(--hover); }
-.studio-footer { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 22px; font-size: 10px; color: var(--muted); z-index: 4; white-space: nowrap; }
+.studio-footer { position: absolute; bottom: 43px; right: 25px; display: flex; align-items: center; gap: 22px; font-size: 11px; color: var(--muted); z-index: 4; white-space: nowrap; }
 .studio-footer button { display: flex; align-items: center; gap: 6px; background: none; border: none; color: inherit; padding: 0; font-size: inherit; }
 .studio-footer > span { display: flex; align-items: center; gap: 5px; }
 kbd { font-family: inherit; font-size: .95em; padding: 2px 5px; border: 1px solid var(--line, #ddd); border-radius: 4px; background: var(--panel, white); }
 .footer-separator { margin: 0 5px; }
 .eyebrow { display: block; color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: 2px; line-height: 1.5; }
-.welcome { text-align: center; margin-top: -50px; user-select: none; }
-.welcome h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 4vw, 56px); line-height: 1.13; font-weight: 400; letter-spacing: -2px; color: var(--text); margin: 19px 0; }
+.welcome { text-align: center; margin-top: -60px; margin-right: 180px; user-select: none; }
+.welcome h1 { font-family: inherit; font-size: clamp(34px, 4vw, 58px); line-height: 1.12; font-weight: 750; letter-spacing: -2.5px; color: var(--text); margin: 19px 0; }
 .welcome h1 em { color: var(--accent); font-weight: 400; }
-.welcome p { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; line-height: 1.9; color: var(--muted); }
-.welcome-hint { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; display: inline-flex; align-items: center; gap: 8px; font-size: 10px; color: var(--accent); margin-top: 24px; border: 1px solid var(--line); padding: 10px 15px; border-radius: 24px; }
-.studio .excalidraw { --color-primary: #536a51; --color-primary-darker: #435a42; --color-primary-darkest: #344c33; --color-primary-light: #e7ede4; --color-surface-primary-container: #e7ede4; --color-on-primary-container: #344c33; --border-radius-lg: 12px; --border-radius-md: 8px; }
-.studio.dark .excalidraw { --color-primary: #a0b49a; --color-primary-darker: #8ca787; --color-primary-light: #424e3e; --color-surface-primary-container: #424e3e; --color-on-primary-container: #e2eadf; }
+.welcome p { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.9; color: var(--muted); }
+.welcome-hint { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--accent); margin-top: 24px; border: 1px solid var(--line); padding: 13px 18px; border-radius: 24px; background: var(--panel); }
+.studio .excalidraw { --color-primary: #8b5cf6; --color-primary-darker: #7c3aed; --color-primary-darkest: #6d28d9; --color-primary-light: #ede9fe; --color-surface-primary-container: #ede9fe; --color-on-primary-container: #6d28d9; --border-radius-lg: 12px; --border-radius-md: 8px; }
+.studio.dark .excalidraw { --color-primary: #b6a0ff; --color-primary-darker: #a78bfa; --color-primary-light: #363049; --color-surface-primary-container: #363049; --color-on-primary-container: #eee8ff; }
 .studio .excalidraw .Island { box-shadow: 0 3px 20px #2025200a, 0 0 0 1px #868e801a; border-radius: 12px; }
 .studio .excalidraw .App-menu_top { top: 18px; }
 .studio .excalidraw .App-toolbar { padding: 5px 8px; }
-.studio .excalidraw .layer-ui__wrapper__footer-left { display: none; }
+.studio .excalidraw .layer-ui__wrapper__footer-left { position: absolute; left: 335px; bottom: 4px; }
+.studio .excalidraw .zoom-actions { display: none; }
+.studio .excalidraw .shapes-section, .studio .excalidraw .App-top-bar { display: none; }
+.studio .excalidraw .App-menu_top__left section { display: none; }
+.studio.show-details .excalidraw .App-menu_top__left section { display: block; }
+.studio .excalidraw .layer-ui__wrapper__top-right > .sidebar-trigger__label-element { display: none; }
+.studio .excalidraw .main-menu-trigger { min-width: 44px; min-height: 44px; border-radius: 12px; }
 .studio .excalidraw .App-menu_bottom { bottom: 22px; }
 .is-focused .drawing-surface { inset: 0; }
 .is-focused .excalidraw .App-menu_top, .is-focused .excalidraw .App-menu_bottom, .is-focused .excalidraw .layer-ui__wrapper__footer, .is-focused .excalidraw .sidebar, .is-focused .excalidraw .MobileMenu, .is-focused .excalidraw .FixedSideContainer, .is-focused .excalidraw .App-bottom-bar { display: none !important; }
@@ -102,14 +108,14 @@ kbd { font-family: inherit; font-size: .95em; padding: 2px 5px; border: 1px soli
 .startup { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100dvh; padding: 24px; text-align: center; }
 .startup h1 { font-family: Georgia, serif; font-weight: 400; }
 .startup p { font-size: 13px; color: #777; max-width: 450px; line-height: 1.7; }
-.startup button { border: 0; background: #536a51; color: white; border-radius: 8px; padding: 10px 16px; }
 @media (max-width: 1100px) {
   .traffic-lights { display: none; }
   .header-divider { margin: 0; }
   .studio-header { padding: 0 16px; }
   .document-heading { position: static; transform: none; width: min(220px, 25vw); }
   .studio-footer > span { display: none; }
-  .studio-footer { left: auto; right: 25px; transform: none; }
+  .studio-footer { right: 25px; }
+  .welcome { margin-right: 0; }
 }
 @media (max-width: 720px) {
   .studio-header { height: 62px; padding: 0 10px; gap: 6px; }
@@ -123,9 +129,14 @@ kbd { font-family: inherit; font-size: .95em; padding: 2px 5px; border: 1px soli
   .document-heading input { font-size: 11px; }
   .save-status { font-size: 8px; }
   .studio-footer { display: none; }
-  .canvas-controls { bottom: calc(84px + env(safe-area-inset-bottom)); left: 12px; }
+  .canvas-controls { bottom: calc(16px + env(safe-area-inset-bottom)); left: 12px; }
+  .canvas-controls .control-divider { margin: 0 2px; }
   .is-focused .canvas-controls { bottom: calc(16px + env(safe-area-inset-bottom)); }
   .studio .excalidraw .App-menu_top { top: 10px; }
+  .studio .excalidraw .App-bottom-bar > .Island { position: fixed; top: 76px; left: 12px; width: calc(100% - 24px); min-width: 0; max-width: calc(100% - 24px); height: auto; }
+  .studio .excalidraw .App-mobile-menu, .studio .excalidraw .App-mobile-menu .panelColumn { width: 100%; max-width: 100%; }
+  .studio .excalidraw .App-bottom-bar .App-toolbar-content { gap: 8px; }
+  .studio .excalidraw .App-bottom-bar .ToolIcon { width: 44px; height: 44px; }
   .welcome { margin-top: 0; padding: 0 20px; }
   .welcome h1 { font-size: 37px; }
   .welcome p { font-size: 11px; }
