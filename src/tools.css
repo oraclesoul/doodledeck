@@ -81,12 +81,13 @@
   .dock-tool { width: 57px; height: 62px; gap: 6px; border-radius: 13px; }
   .dock-tool span { font-size: 11px; }
   .color-studio { top: auto; bottom: calc(173px + env(safe-area-inset-bottom)); left: 12px; right: 12px; width: auto; padding: 18px; max-height: calc(100dvh - 250px); border-radius: 20px; }
-  .color-studio-pill { top: 80px; right: 12px; min-width: 44px; min-height: 44px; padding: 0 10px; font-size: 0; gap: 0; }
+  .color-studio-pill { top: 154px; right: 12px; min-width: 44px; min-height: 44px; padding: 0 10px; font-size: 0; gap: 0; }
   .color-studio-pill > span, .color-studio-pill > svg:last-child { display: none; }
   .color-swatches { gap: 9px; }
   .shape-popover { bottom: calc(174px + env(safe-area-inset-bottom)); max-height: calc(100dvh - 252px); overflow-y: auto; }
   .studio.show-details .excalidraw .App-menu_bottom { display: block; max-height: calc(100dvh - 250px); overflow-y: auto; }
-  .close-details { top: 135px; left: 12px; }
+  .close-details { top: 80px; left: 12px; }
+  .studio.show-details .excalidraw .App-bottom-bar > .Island { top: 135px; max-height: calc(100dvh - 330px); overflow-y: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .color-swatches button { transition: none; }
